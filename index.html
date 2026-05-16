@@ -2,288 +2,766 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>TEMPLE OF AUSET</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DIVINITY • Celestial Guidance</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 
 <style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+html{
+scroll-behavior:smooth;
+}
 
 body{
-margin:0;
-font-family:'Cinzel', serif;
-color:#3b2e12;
-text-align:center;
-
-background: linear-gradient(-45deg,#f7e7b5,#f5efd8,#f1d48c,#f7e7b5);
-background-size:400% 400%;
-animation: desertMove 18s ease infinite;
+font-family:'Poppins',sans-serif;
+background:
+radial-gradient(circle at top,#2c1b52,#12061e 45%,#05010d 90%);
+overflow-x:hidden;
+color:#f7f3eb;
 }
 
-@keyframes desertMove{
-0%{background-position:0% 50%;}
-50%{background-position:100% 50%;}
-100%{background-position:0% 50%;}
+/* SKY */
+#sky{
+position:fixed;
+inset:0;
+z-index:-10;
+overflow:hidden;
 }
 
-header{
-background:#ead9a3;
-padding:50px;
-border-bottom:3px solid #c8a23a;
-}
-
-h1{
-font-size:50px;
-letter-spacing:4px;
-}
-
-.symbols{
-font-size:28px;
-margin-top:10px;
-}
-
-.hero img{
-width:100%;
-max-height:420px;
-object-fit:cover;
-}
-
-.section{
-margin:50px auto;
-width:85%;
-max-width:900px;
-
+/* TWINKLING STARS */
+.star{
+position:absolute;
 background:white;
-border:2px solid #d4b45a;
-border-radius:12px;
-
-padding:40px;
-box-shadow:0 6px 15px rgba(0,0,0,0.1);
+border-radius:50%;
+box-shadow:0 0 12px white;
+animation:twinkle infinite ease-in-out;
 }
 
-.section img{
-width:100%;
-border-radius:10px;
+@keyframes twinkle{
+0%,100%{
+opacity:.2;
+transform:scale(.7);
+}
+50%{
+opacity:1;
+transform:scale(1.8);
+}
+}
+
+/* CONSTELLATIONS */
+.constellation{
+position:absolute;
+opacity:.35;
+}
+
+.constellation line{
+stroke:#f0d78a;
+stroke-width:1.5;
+filter:drop-shadow(0 0 6px #f0d78a);
+}
+
+.constellation circle{
+fill:white;
+filter:drop-shadow(0 0 8px white);
+}
+
+/* SHOOTING STARS */
+.shooting-star{
+position:absolute;
+width:2px;
+height:170px;
+background:
+linear-gradient(
+transparent,
+rgba(255,255,255,.95)
+);
+transform:rotate(45deg);
+animation:shoot linear infinite;
+opacity:.8;
+}
+
+@keyframes shoot{
+0%{
+transform:
+translate(-300px,-300px)
+rotate(45deg);
+opacity:0;
+}
+10%{
+opacity:1;
+}
+100%{
+transform:
+translate(120vw,120vh)
+rotate(45deg);
+opacity:0;
+}
+}
+
+/* FLOATING SYMBOLS */
+.symbol{
+position:absolute;
+font-size:1.7rem;
+opacity:.16;
+color:#f0d78a;
+animation:floatSymbol linear infinite;
+user-select:none;
+}
+
+@keyframes floatSymbol{
+0%{
+transform:translateY(110vh);
+}
+100%{
+transform:translateY(-110vh);
+}
+}
+
+/* HERO */
+header{
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:40px;
+text-align:center;
+position:relative;
+}
+
+.hero{
+max-width:950px;
+padding:60px;
+border-radius:40px;
+background:rgba(255,255,255,.06);
+backdrop-filter:blur(18px);
+border:1px solid rgba(255,255,255,.08);
+box-shadow:
+0 0 80px rgba(255,215,140,.08);
+position:relative;
+}
+
+/* FLOATING WOMAN */
+.prayer{
+position:absolute;
+right:20px;
+bottom:-15px;
+font-size:6rem;
+animation:floatWoman 5s ease-in-out infinite;
+filter:drop-shadow(0 0 18px rgba(255,255,255,.35));
+}
+
+@keyframes floatWoman{
+50%{
+transform:translateY(-18px);
+}
+}
+
+.top-symbols{
+font-size:2rem;
+letter-spacing:14px;
+color:#f0d78a;
 margin-bottom:20px;
 }
 
-.ad{
-background:#fff6da;
-border:2px dashed #c8a23a;
-padding:30px;
-font-size:24px;
-margin:40px auto;
-max-width:800px;
+h1{
+font-family:'Cinzel',serif;
+font-size:5rem;
+background:
+linear-gradient(
+90deg,
+#ffffff,
+#f0d78a,
+#d7d7d7,
+#ffffff
+);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+margin-bottom:20px;
+}
+
+.hero p{
+font-size:1.15rem;
+line-height:1.9;
+max-width:720px;
+margin:auto;
+margin-bottom:35px;
+color:#ece8dd;
+}
+
+/* BUTTONS */
+.btn{
+display:inline-block;
+padding:16px 32px;
+border-radius:50px;
+text-decoration:none;
+font-weight:600;
+margin:8px;
+background:
+linear-gradient(
+135deg,
+#f0d78a,
+#ffffff,
+#d9d9d9
+);
+color:#241343;
+transition:.35s;
+}
+
+.btn:hover{
+transform:
+translateY(-7px)
+scale(1.05);
+box-shadow:
+0 0 30px
+rgba(240,215,138,.4);
+}
+
+/* CHIBI */
+.chibi{
+position:fixed;
+left:20px;
+bottom:20px;
+width:95px;
+height:95px;
+border-radius:50%;
+background:
+radial-gradient(circle,#fff,#dfd0ff,#9f8cff);
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:2.8rem;
+cursor:pointer;
+z-index:999;
+box-shadow:
+0 0 30px rgba(180,160,255,.5);
+animation:bob 4s infinite;
+}
+
+@keyframes bob{
+50%{
+transform:translateY(-10px);
+}
+}
+
+.chibi-msg{
+position:fixed;
+bottom:130px;
+left:20px;
+max-width:260px;
+padding:18px;
+border-radius:25px;
+background:rgba(255,255,255,.08);
+backdrop-filter:blur(18px);
+display:none;
+}
+
+/* SECTIONS */
+section{
+padding:100px 10%;
+}
+
+.title{
+font-family:'Cinzel',serif;
+font-size:3rem;
+text-align:center;
+color:#f0d78a;
+margin-bottom:50px;
+}
+
+.divider{
+text-align:center;
+font-size:2rem;
+letter-spacing:15px;
+color:#f0d78a;
+margin:30px 0;
+}
+
+/* SERVICES */
+.services{
+display:grid;
+grid-template-columns:
+repeat(auto-fit,minmax(250px,1fr));
+gap:30px;
+}
+
+.card{
+padding:35px;
+border-radius:30px;
+background:rgba(255,255,255,.06);
+backdrop-filter:blur(18px);
+border:1px solid rgba(255,255,255,.08);
+text-align:center;
+transition:.4s;
+position:relative;
+overflow:hidden;
+}
+
+.card::before{
+content:'✦';
+position:absolute;
+font-size:8rem;
+top:-10px;
+right:15px;
+opacity:.05;
+color:#f0d78a;
+}
+
+.card:hover{
+transform:translateY(-10px);
+}
+
+.card h3{
+color:#f0d78a;
+margin-bottom:15px;
 }
 
 .price{
-font-size:22px;
-color:#b58a1c;
+font-size:1.2rem;
 font-weight:bold;
-margin:10px 0;
+margin-top:15px;
 }
 
-ul{
-list-style:none;
-padding:0;
-line-height:2;
-font-size:18px;
+.box{
+max-width:850px;
+margin:auto;
+padding:40px;
+border-radius:35px;
+background:rgba(255,255,255,.06);
+backdrop-filter:blur(18px);
+border:1px solid rgba(255,255,255,.08);
+text-align:center;
 }
 
-button{
-background:#c8a23a;
-color:white;
-padding:12px 25px;
-border:none;
-font-size:16px;
-cursor:pointer;
-}
-
-button:hover{
-background:#a88420;
-}
-
-#tarotResult{
-margin-top:20px;
-font-size:22px;
-}
-
-.contact{
-font-size:20px;
-line-height:2;
+.review-name{
+margin-top:15px;
+font-weight:bold;
+color:#f0d78a;
 }
 
 footer{
-margin-top:40px;
-background:#ead9a3;
-padding:20px;
-font-size:14px;
+padding:30px;
+text-align:center;
+background:rgba(255,255,255,.03);
 }
 
-</style>
+@media(max-width:768px){
+h1{
+font-size:3rem;
+}
 
+.hero{
+padding:35px;
+}
+
+.prayer{
+position:relative;
+right:auto;
+bottom:auto;
+margin-top:20px;
+font-size:5rem;
+}
+}
+</style>
 </head>
 
 <body>
 
-<header>
+<div id="sky"></div>
 
-<h1>TEMPLE OF AUSET</h1>
-
-<div class="symbols">
-𓋹 𓂀 𓆣
+<!-- CHIBI ASTERIA -->
+<div class="chibi"
+onclick="toggleChibi()">
+⭐
 </div>
 
-<p>Sacred Divination • Wisdom of Isis</p>
+<div class="chibi-msg"
+id="chibiMsg">
+<b>✦ Asteria ✦</b><br><br>
+Welcome, star seeker ✨
+Trust your intuition.
+</div>
+
+<header>
+
+<div class="hero">
+
+<div class="top-symbols">
+☽ ✦ ☾ ⭐ ⛤ ✧ ☽
+</div>
+
+<h1>DIVINITY</h1>
+
+<p>
+Celestial guidance beneath
+the mystery of the stars —
+tarot readings, pendulum wisdom,
+energy healing and divine insight.
+</p>
+
+<a class="btn"
+href="https://instagram.com/divinityofisis"
+target="_blank">
+Book a Reading ✨
+</a>
+
+<a class="btn"
+href="https://instagram.com/divinityofisis"
+target="_blank">
+Instagram ☾
+</a>
+
+<div class="prayer">
+🧘‍♀️✨
+</div>
+
+</div>
 
 </header>
 
-<div class="hero">
-<img src="https://images.unsplash.com/photo-1539768942893-daf53e448371?auto=format&fit=crop&w=1600&q=80">
+<div class="divider">
+☽ ✦ ☾ ⭐ ✧ ⛤ ✦
 </div>
 
-<div class="ad">
-🔮 Do you want to experience Egyptian Scrying? 🔮<br><br>
-Scrying with Mohit
-</div>
+<section>
 
-<div class="section">
+<h2 class="title">
+Sacred Services
+</h2>
 
-<img src="https://images.unsplash.com/photo-1601042879364-f3947d3f9c16?auto=format&fit=crop&w=1200&q=80">
+<div class="services">
 
-<h2>Temple Priest</h2>
-
-Mohit Sharma<br>
-I am 13 ! <br><br>
-
-Self-Taught Scrying Master<br>
-Tarot Reader<br>
-Oracle Reader<br>
-Intermediate Rune Caster<br><br>
-
-Experience: 1+ Years
-
-</div>
-
-<div class="section">
-
-<img src="https://images.unsplash.com/photo-1549893074-4bc5c5b0a2c7?auto=format&fit=crop&w=1200&q=80">
-
-<h2>Scrying Classes</h2>
-
+<div class="card">
+<h3>🔮 Tarot Reading</h3>
+<p>Love, future and clarity.</p>
 <div class="price">
-₹2500 per month
+₹555
+</div>
 </div>
 
-<p>What the class offers:</p>
-
-<ul>
-<li>History of Scrying — The Egyptian Way</li>
-<li>Egyptian Scrying</li>
-<li>Candle Scrying</li>
-<li>Paint Scrying</li>
-</ul>
-
-</div>
-
-<div class="section">
-
-<img src="https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=1200&q=80">
-
-<h2>My Philosophy</h2>
-
+<div class="card">
+<h3>🌀 Pendulum Reading</h3>
+<p>Receive spiritual answers.</p>
 <div class="price">
-₹2000
+₹555
+</div>
 </div>
 
-<p>What the class includes:</p>
-
-<ul>
-<li>The Way of Life</li>
-<li>Hermetic Philosophy</li>
-<li>Life After Death</li>
-<li>Good and Evil</li>
-</ul>
-
-</div>
-
-<div class="section">
-
-<img src="https://images.unsplash.com/photo-1601933470928-cf2e8f64d3c0?auto=format&fit=crop&w=1200&q=80">
-
-<h2>Tarot Reading</h2>
-
+<div class="card">
+<h3>📿 Pendulum Classes</h3>
+<p>Learn pendulum divination.</p>
 <div class="price">
-₹2000 for 45 minutes
+₹555
+</div>
 </div>
 
-<p>Additional 15 minutes: ₹500</p>
-
-<p>What the reading offers:</p>
-
-<ul>
-<li>Tarot Reading</li>
-<li>Oracle Reading</li>
-<li>Guidance based on the cards</li>
-</ul>
-
+<div class="card">
+<h3>✨ Energy Healing</h3>
+<p>Healing for balance and peace.</p>
+<div class="price">
+Available
 </div>
-
-<div class="section">
-
-<h2>Tarot Card Generator</h2>
-
-<p>Click to draw a tarot card.</p>
-
-<button onclick="drawCard()">Draw Tarot Card</button>
-
-<div id="tarotResult"></div>
-
-</div>
-
-<div class="section">
-
-<h2>Contact the Temple</h2>
-
-<div class="contact">
-
-Email:<br>
-work.emailm13@gmail.com<br><br>
-
-Instagram:<br>
-thetempleofauset<br><br>
-
-WhatsApp:<br>
-7678577007
-
 </div>
 
 </div>
+
+</section>
+
+<section>
+
+<h2 class="title">
+Client Reviews
+</h2>
+
+<div class="box">
+
+<p id="review-text"></p>
+
+<div class="review-name"
+id="review-name">
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<h2 class="title">
+Contact Us
+</h2>
+
+<div class="box">
+
+<p>
+📧 Blessedstarsociety@gmail.com
+</p>
+
+<br>
+
+<p>
+📷 @divinityofisis
+</p>
+
+<br>
+
+<a class="btn"
+href="https://instagram.com/divinityofisis"
+target="_blank">
+Message on Instagram
+</a>
+
+</div>
+
+</section>
 
 <footer>
-
-Temple of Auset • Devotion to the Divine Mother
-
+✦ DIVINITY • CELESTIAL GUIDANCE ✦
 </footer>
 
 <script>
 
-const tarotCards=[
-"The Fool","The Magician","The High Priestess","The Empress",
-"The Emperor","The Hierophant","The Lovers","The Chariot",
-"Strength","The Hermit","Wheel of Fortune","Justice",
-"The Hanged Man","Death","Temperance","The Devil",
-"The Tower","The Star","The Moon","The Sun",
-"Judgement","The World"
+/* STARS */
+for(let i=0;i<300;i++){
+const star=document.createElement('div');
+star.className='star';
+
+star.style.left=
+Math.random()*100+'%';
+
+star.style.top=
+Math.random()*100+'%';
+
+star.style.width=
+Math.random()*3+1+'px';
+
+star.style.height=
+star.style.width;
+
+star.style.animationDuration=
+(Math.random()*4+2)+'s';
+
+document
+.getElementById('sky')
+.appendChild(star);
+}
+
+/* SHOOTING STARS */
+for(let i=0;i<12;i++){
+const shoot=
+document.createElement('div');
+
+shoot.className=
+'shooting-star';
+
+shoot.style.left=
+Math.random()*100+'%';
+
+shoot.style.top=
+Math.random()*20+'%';
+
+shoot.style.animationDuration=
+(Math.random()*5+4)+'s';
+
+shoot.style.animationDelay=
+Math.random()*8+'s';
+
+document
+.getElementById('sky')
+.appendChild(shoot);
+}
+
+/* FLOATING SYMBOLS */
+const symbols=
+['☽','✦','☾','⭐','⛤','✧'];
+
+for(let i=0;i<70;i++){
+const sym=
+document.createElement('div');
+
+sym.className='symbol';
+
+sym.innerText=
+symbols[
+Math.floor(
+Math.random()*symbols.length
+)
 ];
 
-function drawCard(){
+sym.style.left=
+Math.random()*100+'%';
 
-let card=tarotCards[Math.floor(Math.random()*tarotCards.length)];
+sym.style.fontSize=
+(Math.random()*20+18)
++'px';
 
-document.getElementById("tarotResult").innerHTML=
-"🔮 Your Card: <b>"+card+"</b>";
+sym.style.animationDuration=
+(Math.random()*18+12)
++'s';
 
+document
+.getElementById('sky')
+.appendChild(sym);
 }
+
+/* CONSTELLATIONS */
+for(let i=0;i<8;i++){
+
+const svg=
+document.createElementNS(
+"http://www.w3.org/2000/svg",
+"svg"
+);
+
+svg.setAttribute(
+"class",
+"constellation"
+);
+
+svg.style.left=
+Math.random()*80+'%';
+
+svg.style.top=
+Math.random()*80+'%';
+
+svg.setAttribute(
+"width","180"
+);
+
+svg.setAttribute(
+"height","180"
+);
+
+let points=[];
+
+for(let j=0;j<6;j++){
+points.push([
+Math.random()*180,
+Math.random()*180
+]);
+}
+
+for(let j=0;j<5;j++){
+const line=
+document.createElementNS(
+"http://www.w3.org/2000/svg",
+"line"
+);
+
+line.setAttribute(
+"x1",points[j][0]
+);
+
+line.setAttribute(
+"y1",points[j][1]
+);
+
+line.setAttribute(
+"x2",points[j+1][0]
+);
+
+line.setAttribute(
+"y2",points[j+1][1]
+);
+
+svg.appendChild(line);
+}
+
+points.forEach(p=>{
+const circle=
+document.createElementNS(
+"http://www.w3.org/2000/svg",
+"circle"
+);
+
+circle.setAttribute(
+"cx",p[0]
+);
+
+circle.setAttribute(
+"cy",p[1]
+);
+
+circle.setAttribute(
+"r","2.5"
+);
+
+svg.appendChild(circle);
+});
+
+document
+.getElementById('sky')
+.appendChild(svg);
+}
+
+/* CHIBI */
+function toggleChibi(){
+const box=
+document.getElementById(
+'chibiMsg'
+);
+
+box.style.display=
+box.style.display==='block'
+? 'none'
+: 'block';
+}
+
+/* REVIEWS */
+const reviews=[
+{
+text:
+"I appreciate the guidance shared, especially about being mindful in spiritual choices.",
+name:
+"— Aman Singh"
+},
+{
+text:
+"The reading was incredibly accurate and insightful!",
+name:
+"— Pratham Rakhecha"
+},
+{
+text:
+"You explained everything with simplicity and care!",
+name:
+"— Yerik Abrol"
+}
+];
+
+let index=0;
+
+function showReview(i){
+document
+.getElementById(
+'review-text'
+)
+.innerText=
+reviews[i].text;
+
+document
+.getElementById(
+'review-name'
+)
+.innerText=
+reviews[i].name;
+}
+
+showReview(0);
+
+setInterval(()=>{
+index=
+(index+1)
+%
+reviews.length;
+
+showReview(index);
+},5000);
 
 </script>
 
